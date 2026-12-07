@@ -1,0 +1,10 @@
+ksef-fa3-xml-gate
+Copyright 2026 Serhii Kupriienko
+
+This product includes software developed by Serhii Kupriienko
+(https://github.com/skupriienko/ksef-fa3-xml-gate).
+
+Core validation, NIP mod-11 checksum, VAT P_13..P_15 arithmetic, and Offline24
+QR payload utilities are licensed under the Apache License, Version 2.0 (see LICENSE).
+Enterprise governance and multi-tenant commercial usage are governed by
+LICENSE-COMMERCIAL.md.
