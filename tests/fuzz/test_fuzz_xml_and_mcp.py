@@ -5,8 +5,8 @@ from __future__ import annotations
 import io
 import json
 
-from ksef_fa3_xml_gate.engine import check_vat_arithmetic, validate_fa3_xml, validate_nip
-from ksef_fa3_xml_gate.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
+from ksef_gate.engine import check_vat_arithmetic, validate_fa3_xml, validate_nip
+from ksef_gate.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
 
 
 def test_fuzz_malformed_xml_never_crashes() -> None:

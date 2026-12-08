@@ -1,4 +1,4 @@
-"""Command-line interface for ksef-fa3-xml-gate."""
+"""Command-line interface for ksef-gate."""
 
 from __future__ import annotations
 
@@ -7,19 +7,19 @@ import json
 import sys
 from pathlib import Path
 
-from ksef_fa3_xml_gate import __version__
-from ksef_fa3_xml_gate.engine import (
+from ksef_gate import __version__
+from ksef_gate.engine import (
     build_offline24_qr,
     validate_fa3_xml,
     validate_nip,
     verify_offline24_qr,
 )
-from ksef_fa3_xml_gate.models import KsefEnvironment
+from ksef_gate.models import KsefEnvironment
 
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="ksef-fa3-xml-gate",
+        prog="ksef-gate",
         description="Poland KSeF 2.0 FA(3) XML, NIP mod-11, VAT P_13..P_15, and Offline24 QR Gate",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -53,7 +53,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Entry point for ksef-fa3-xml-gate CLI."""
+    """Entry point for ksef-gate CLI."""
     parser = _build_parser()
     args = parser.parse_args(argv)
 
@@ -62,7 +62,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.as_json:
             print(json.dumps(payload))
         else:
-            print(f"ksef-fa3-xml-gate {__version__} OK (FA(3))")
+            print(f"ksef-gate {__version__} OK (FA(3))")
         return 0
 
     if args.command == "nip":

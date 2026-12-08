@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from decimal import Decimal, InvalidOperation
 from urllib.parse import urlparse
 
-from ksef_fa3_xml_gate.models import (
+from ksef_gate.models import (
     KsefEnvironment,
     NipCheckResult,
     Offline24QrPayload,

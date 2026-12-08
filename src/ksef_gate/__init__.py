@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ksef_fa3_xml_gate.engine import (
+from ksef_gate.engine import (
     FA3_NAMESPACE,
     build_offline24_qr,
     check_vat_arithmetic,
@@ -10,8 +10,8 @@ from ksef_fa3_xml_gate.engine import (
     validate_nip,
     verify_offline24_qr,
 )
-from ksef_fa3_xml_gate.license_guard import LicenseStatus, check_license
-from ksef_fa3_xml_gate.models import (
+from ksef_gate.license_guard import LicenseStatus, check_license
+from ksef_gate.models import (
     KsefEnvironment,
     NipCheckResult,
     Offline24QrPayload,
@@ -22,7 +22,7 @@ from ksef_fa3_xml_gate.models import (
     VatSummarySnapshot,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "FA3_NAMESPACE",

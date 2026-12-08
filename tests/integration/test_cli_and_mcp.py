@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from ksef_fa3_xml_gate import cli
-from ksef_fa3_xml_gate.mcp_server import PROTOCOL_VERSION, serve_stdio
+from ksef_gate import cli
+from ksef_gate.mcp_server import PROTOCOL_VERSION, serve_stdio
 
 
 def test_cli_validate_qr_build_verify_and_healthcheck(

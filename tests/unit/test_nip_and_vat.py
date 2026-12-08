@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from ksef_fa3_xml_gate.engine import check_vat_arithmetic, validate_fa3_xml, validate_nip
-from ksef_fa3_xml_gate.license_guard import check_license
-from ksef_fa3_xml_gate.models import Severity
+from ksef_gate.engine import check_vat_arithmetic, validate_fa3_xml, validate_nip
+from ksef_gate.license_guard import check_license
+from ksef_gate.models import Severity
 
 
 def test_validate_nip_valid_formats() -> None:

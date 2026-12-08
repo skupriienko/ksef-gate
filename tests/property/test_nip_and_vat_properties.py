@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ksef_fa3_xml_gate.engine import (
+from ksef_gate.engine import (
     NIP_WEIGHTS,
     build_offline24_qr,
     check_vat_arithmetic,
     validate_nip,
     verify_offline24_qr,
 )
-from ksef_fa3_xml_gate.models import KsefEnvironment, Severity
+from ksef_gate.models import KsefEnvironment, Severity
 
 
 def _make_valid_nip(prefix9: str) -> str | None:

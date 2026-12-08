@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for ksef-fa3-xml-gate."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for ksef-gate."""
 
 from __future__ import annotations
 
@@ -6,16 +6,16 @@ import json
 import sys
 from typing import Any, TextIO
 
-from ksef_fa3_xml_gate import __version__
-from ksef_fa3_xml_gate.engine import (
+from ksef_gate import __version__
+from ksef_gate.engine import (
     build_offline24_qr,
     check_vat_arithmetic,
     validate_fa3_xml,
     validate_nip,
     verify_offline24_qr,
 )
-from ksef_fa3_xml_gate.license_guard import check_license
-from ksef_fa3_xml_gate.models import KsefEnvironment, Severity
+from ksef_gate.license_guard import check_license
+from ksef_gate.models import KsefEnvironment, Severity
 
 PROTOCOL_VERSION = "2026-07-28"
 MAX_MESSAGE_BYTES = 4 * 1024 * 1024  # 4 MiB guard
@@ -181,7 +181,7 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any] | None:
             {
                 "protocolVersion": PROTOCOL_VERSION,
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "ksef-fa3-xml-gate", "version": __version__},
+                "serverInfo": {"name": "ksef-gate", "version": __version__},
             },
         )
 
@@ -252,7 +252,7 @@ def serve_stdio(stdin: TextIO = sys.stdin, stdout: TextIO = sys.stdout) -> int:
 
 
 def main() -> int:
-    """Entry point for ksef-fa3-xml-gate-mcp."""
+    """Entry point for ksef-gate-mcp."""
     return serve_stdio()
 
 

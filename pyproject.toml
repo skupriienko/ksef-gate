@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ksef-fa3-xml-gate"
-version = "1.0.0"
-description = "Zero-dependency Poland KSeF 2.0 FA(3) Statutory e-Invoice XML, Polish NIP mod-11 checksum, VAT rate/P_13..P_15 arithmetic, and Offline24 QR payload Gate"
+name = "ksef-gate"
+version = "1.0.1"
+description = "Stop Polish KSeF 2.0 FA(3) e-invoice rejections before submission — zero-dependency XML schema, NIP mod-11, P_13..P_15 VAT arithmetic, and Offline24 QR gate"
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -43,19 +43,19 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-ksef-fa3-xml-gate = "ksef_fa3_xml_gate.cli:main"
-ksef-fa3-xml-gate-mcp = "ksef_fa3_xml_gate.mcp_server:main"
+ksef-gate = "ksef_gate.cli:main"
+ksef-gate-mcp = "ksef_gate.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/ksef-fa3-xml-gate"
-Repository = "https://github.com/skupriienko/ksef-fa3-xml-gate.git"
-Issues = "https://github.com/skupriienko/ksef-fa3-xml-gate/issues"
+Homepage = "https://github.com/skupriienko/ksef-gate"
+Repository = "https://github.com/skupriienko/ksef-gate.git"
+Issues = "https://github.com/skupriienko/ksef-gate/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-ksef_fa3_xml_gate = ["py.typed"]
+ksef_gate = ["py.typed"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"

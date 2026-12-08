@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ksef_fa3_xml_gate.engine import (
+from ksef_gate.engine import (
     build_offline24_qr,
     validate_fa3_xml,
     validate_nip,

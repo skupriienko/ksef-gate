@@ -1,4 +1,4 @@
-"""Shared fixtures for ksef-fa3-xml-gate test suite."""
+"""Shared fixtures for ksef-gate test suite."""
 
 from __future__ import annotations
 
