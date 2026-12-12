@@ -22,7 +22,7 @@ from ksef_gate.models import (
     VatSummarySnapshot,
 )
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 __all__ = [
     "FA3_NAMESPACE",

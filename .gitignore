@@ -19,3 +19,9 @@ mutants/
 *.db
 *.sqlite
 *.sqlite3
+
+*$py.class
+rust/target/
+target/
+htmlcov/
+venv/
