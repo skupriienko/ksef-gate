@@ -206,8 +206,7 @@ def check_vat_arithmetic(
                         code="KSEF_VAT_RATE_MISMATCH",
                         severity=Severity.ERROR,
                         message=(
-                            f"{vat_key}={vat_val} does not match {net_key}={net_val} "
-                            f"at statutory rate(s) {rates_str}."
+                            f"{vat_key}={vat_val} does not match {net_key}={net_val} at statutory rate(s) {rates_str}."
                         ),
                         xpath=f"/Faktura/Fa/{vat_key}",
                     )
@@ -341,7 +340,7 @@ def _parse_xml_safe(xml_bytes: bytes) -> tuple[ET.Element | None, list[Validatio
         return None, findings
 
     try:
-        root = ET.fromstring(xml_bytes)  # noqa: S314
+        root = ET.fromstring(xml_bytes)  # noqa: S314  # nosec B314
     except ET.ParseError as exc:
         findings.append(
             ValidationFinding(
@@ -687,9 +686,7 @@ def validate_fa3_xml(
                 else:
                     buyer_nip_norm = b_nip_res.normalized_nip
             else:
-                has_alt_id = any(
-                    _child_text(dane2, tag) is not None for tag in ("NrVatUE", "NrID", "BrakID")
-                )
+                has_alt_id = any(_child_text(dane2, tag) is not None for tag in ("NrVatUE", "NrID", "BrakID"))
                 if not has_alt_id:
                     findings.append(
                         ValidationFinding(
@@ -802,9 +799,7 @@ def validate_fa3_xml(
         findings.extend(check_vat_arithmetic(summary_fields, lines=lines, currency=currency, mpp_flag=mpp_flag))
 
         net_acc = sum(
-            (_parse_decimal(summary_fields[k]) or Decimal("0.00"))
-            for k, _, _ in RATE_BUCKETS
-            if k in summary_fields
+            (_parse_decimal(summary_fields[k]) or Decimal("0.00")) for k, _, _ in RATE_BUCKETS if k in summary_fields
         )
         vat_acc = sum(
             (_parse_decimal(summary_fields[vk]) or Decimal("0.00"))
