@@ -4,9 +4,18 @@
 
 **Stop Polish KSeF 2.0 `FA(3)` e-invoice rejections before they hit the Ministry of Finance API.**
 
+## The Problem
 A single bad NIP checksum, a 1-grosz `P_13..P_15` rounding drift, or a malformed Offline24 QR hash gets your invoice rejected at the KSeF gate — stalling payments and breaking ERP close cycles. `ksef-gate` catches every schema, XXE, NIP mod-11, exact-`Decimal` VAT, and Offline24 KOD I QR error locally in milliseconds with **zero third-party runtime dependencies**.
 
-## Verified Quickstart
+```text
+  FA(3) XML Invoice
+        |
+        +--> ksef-gate (XXE + 16 MiB guard -> NIP mod-11 -> Decimal VAT -> Offline24 QR)
+        |
+        +--> PASS (pre-flight clean) | FAIL (exact schema/arithmetic finding)
+```
+
+## Quickstart
 
 ```bash
 pip install ksef-gate
@@ -43,7 +52,16 @@ assert report.valid
 - **Polish NIP Mod-11**: Validates 10-digit NIPs against statutory weights `(6, 5, 7, 2, 3, 4, 5, 6, 7)` mod 11, rejecting remainder `10` and all-zero NIPs.
 - **Exact `Decimal` VAT & `P_13..P_15` Engine**: Reconciles `P_13_1..P_13_11` net buckets, `P_14_1..P_14_5` VAT amounts, `FaWiersz` line items (`P_8B * P_9A = P_11`), `P_15` gross total, and `P_18A` split-payment (MPP) threshold (`>= 15,000.00 PLN`).
 - **Offline24 KOD I QR**: Computes and verifies `Base64URL(SHA-256(xml_bytes))` against `qr.ksef.mf.gov.pl`, `qr-test.ksef.mf.gov.pl`, and `qr-demo.ksef.mf.gov.pl`.
-- **MCP 2026-07-28 Stdio Server**: Exposes 5 tools (`ksef_validate_fa3_xml`, `ksef_validate_nip`, `ksef_build_offline24_qr`, `ksef_verify_offline24_qr`, `ksef_check_vat_arithmetic`) with a `4 MiB` frame guard. See [docs/spec.md](docs/spec.md).
+- **MCP 2026-07-28 Stdio Server**: Exposes 5 tools (`ksef_validate_fa3_xml`, `ksef_validate_nip`, `ksef_build_offline24_qr`, `ksef_verify_offline24_qr`, `ksef_check_vat_arithmetic`) with a `4 MiB` frame guard. See [docs/spec.md](docs/spec.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md).
+
+## Competitive Comparison Matrix
+
+| Capability | `ksef-gate` | Official Ministry XSD | Full KSeF SaaS Gateway |
+| :--- | :---: | :---: | :---: |
+| Offline `FA(3)` pre-flight + NIP mod-11 | Yes | Partial | Yes |
+| Exact `Decimal` `P_13..P_15` & MPP check | Yes | No | Partial |
+| Offline24 KOD I QR builder/verifier | Yes | No | Yes |
+| Zero-dep local CLI + MCP stdio | Yes | No | No |
 
 ## When NOT to Use
 
